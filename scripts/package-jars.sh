@@ -27,11 +27,12 @@ if [ -z "$VERSION" ]; then
     /<parent>/ { skip=1 }
     /<\/parent>/ { skip=0 }
     !skip && /<revision>/ {
-      sub(/.*<revision>/, ""); sub(/<\/revision>.*/, ""); print; exit
+      sub(/.*<revision>/, ""); sub(/<\/revision>.*/, ""); revision=$0
     }
-    !skip && /<version>/ {
-      sub(/.*<version>/, ""); sub(/<\/version>.*/, ""); print; exit
+    !skip && !version && /<version>/ {
+      sub(/.*<version>/, ""); sub(/<\/version>.*/, ""); version=$0
     }
+    END { print version == "${revision}" ? revision : version }
   ' "$ROOT/pom.xml")
 fi
 
