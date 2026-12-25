@@ -21,6 +21,15 @@ import org.junit.jupiter.api.Test;
 class DocumentModelTest {
 
     @Test
+    void mathSurvivesNativeConversion() throws IOException {
+        Document doc = Anydoc.toDocument(Fixtures.bytes("rtf", "handmade-math.rtf"));
+        assertTrue(Fixtures.walk(doc.blocks())
+                .anyMatch(b -> b instanceof Block.Math && !((Block.Math) b).text().isEmpty()));
+        assertTrue(Fixtures.allInlines(doc)
+                .anyMatch(i -> i instanceof Inline.Math && ((Inline.Math) i).text().contains("x")));
+    }
+
+    @Test
     void headingsCarryLevelContentAndKind() throws IOException {
         Document document = Anydoc.toDocument(Fixtures.bytes("docx", "handmade-outline.docx"));
         Block.Heading heading =

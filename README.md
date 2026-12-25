@@ -18,11 +18,11 @@ The public model is Java 8-shaped: `Block`, `Inline`, `CellSlot`, `LinkTarget`, 
 
 ## Install
 
-Published on [Maven Central](https://central.sonatype.com/artifact/io.github.lihongjie0209/anydoc/0.1.10). No extra `<repository>` is required.
+Published on [Maven Central](https://central.sonatype.com/artifact/io.github.lihongjie0209/anydoc/0.2.5). No extra `<repository>` is required.
 
-Coordinates: `io.github.lihongjie0209:anydoc:0.1.10`
+Coordinates: `io.github.lihongjie0209:anydoc:0.2.5`
 
-The default artifact is the **fat JAR** (every native library). Classifier JARs ship one platform each and are on the [GitHub Release](https://github.com/lihongjie0209/anydoc-java/releases/tag/v0.1.10).
+The default artifact is the **fat JAR** (every native library). Classifier JARs ship one platform each and are on the [GitHub Release](https://github.com/lihongjie0209/anydoc-java/releases/tag/v0.2.5).
 
 Maven:
 
@@ -30,7 +30,7 @@ Maven:
 <dependency>
   <groupId>io.github.lihongjie0209</groupId>
   <artifactId>anydoc</artifactId>
-  <version>0.1.10</version>
+  <version>0.2.5</version>
   <!-- optional: linux-x86_64, linux-aarch64, linux-x86_64-musl,
        linux-aarch64-musl, macos-x86_64, macos-aarch64, windows-x86_64 -->
   <!-- <classifier>linux-x86_64</classifier> -->
@@ -41,7 +41,7 @@ Gradle:
 
 ```kotlin
 dependencies {
-    implementation("io.github.lihongjie0209:anydoc:0.1.10")
+    implementation("io.github.lihongjie0209:anydoc:0.2.5")
 }
 ```
 
@@ -166,6 +166,7 @@ A document is self-contained: asset bytes stay on the `Asset`, so you do not nee
 | `Block.TableBlock` | `table` | `table` (`Table`) |
 | `Block.BlockQuote` | `block_quote` | `blocks` (nested) |
 | `Block.CodeBlock` | `code_block` | `lang`, `text` |
+| `Block.Math` | `math` | `text` (TeX) |
 | `Block.Rule` | `rule` | (thematic break) |
 
 ### `Inline`
@@ -177,6 +178,8 @@ A document is self-contained: asset bytes stay on the `Asset`, so you do not nee
 | `Inline.Image` | `image` | `alt`, `source` (`ImageSource`) |
 | `Inline.Anchor` | `anchor` | `id` (zero-width internal target) |
 | `Inline.NoteRef` | `note_ref` | `noteId` → `Document.notes()` |
+| `Inline.Math` | `math` | `text` (TeX) |
+| `Inline.Checkbox` | `checkbox` | `checked` |
 | `Inline.LineBreak` | `line_break` | |
 
 `Style.PLAIN` is all toggles off.
@@ -192,7 +195,7 @@ A document is self-contained: asset bytes stay on the `Asset`, so you do not nee
 - `marker()`: `MarkerKind` — `BULLET`, `DECIMAL`, `LOWER_ALPHA`, `UPPER_ALPHA`, `LOWER_ROMAN`, `UPPER_ROMAN`
 - `ordered()`: every kind except `BULLET`
 - `marker.label(n)` / `marker.ordinal(n)`: `3.`, `c.`, `iv.` (1-based)
-- `ListItem(blocks, checked, markerLabel)`: `checked` is non-null for task-list items; `blocks` may nest further lists
+- `ListItem(blocks, checked, markerLabel)`: `checked()` reflects a leading `Inline.Checkbox` in the first paragraph and otherwise returns null, and `blocks` may nest further lists
 
 ### Tables
 
@@ -274,7 +277,7 @@ mvn -DskipNative -DskipTests package
 scripts/package-jars.sh
 ```
 
-That produces `target/anydoc-0.1.10.jar` (fat) and `target/anydoc-0.1.10-<classifier>.jar`.
+That produces `target/anydoc-0.2.5.jar` (fat) and `target/anydoc-0.2.5-<classifier>.jar`.
 
 A tagged `v*` push (or **Actions → CI → Run workflow** on `main`) builds every platform, publishes the fat JAR to [Maven Central](https://central.sonatype.com/artifact/io.github.lihongjie0209/anydoc), copies the fat JAR and each classifier to [GitHub Packages](https://github.com/lihongjie0209/anydoc-java/packages), and attaches the JARs to the GitHub Release.
 
@@ -297,7 +300,7 @@ Locally:
 ```bash
 scripts/bump-upstream.sh check          # current vs latest
 scripts/bump-upstream.sh apply          # rewrite the pin to latest
-scripts/bump-upstream.sh apply v0.1.9   # pin a specific tag
+scripts/bump-upstream.sh apply v0.2.5   # pin a specific tag
 ```
 
 ## License

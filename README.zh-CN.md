@@ -18,11 +18,11 @@ Linux GNU 构建用 [Zig](https://ziglang.org) 链接，最低 **glibc 2.17**（
 
 ## 安装
 
-已发布到 [Maven Central](https://central.sonatype.com/artifact/io.github.lihongjie0209/anydoc/0.1.10)，**不必**再加 `<repository>`。
+已发布到 [Maven Central](https://central.sonatype.com/artifact/io.github.lihongjie0209/anydoc/0.2.5)，**不必**再加 `<repository>`。
 
-坐标：`io.github.lihongjie0209:anydoc:0.1.10`
+坐标：`io.github.lihongjie0209:anydoc:0.2.5`
 
-默认产物是 **fat JAR**（包含全部平台 native）。分平台 classifier JAR 在 [GitHub Release](https://github.com/lihongjie0209/anydoc-java/releases/tag/v0.1.10)。
+默认产物是 **fat JAR**（包含全部平台 native）。分平台 classifier JAR 在 [GitHub Release](https://github.com/lihongjie0209/anydoc-java/releases/tag/v0.2.5)。
 
 Maven：
 
@@ -30,7 +30,7 @@ Maven：
 <dependency>
   <groupId>io.github.lihongjie0209</groupId>
   <artifactId>anydoc</artifactId>
-  <version>0.1.10</version>
+  <version>0.2.5</version>
   <!-- 可选：linux-x86_64、linux-aarch64、linux-x86_64-musl、
        linux-aarch64-musl、macos-x86_64、macos-aarch64、windows-x86_64 -->
   <!-- <classifier>linux-x86_64</classifier> -->
@@ -41,7 +41,7 @@ Gradle：
 
 ```kotlin
 dependencies {
-    implementation("io.github.lihongjie0209:anydoc:0.1.10")
+    implementation("io.github.lihongjie0209:anydoc:0.2.5")
 }
 ```
 
@@ -166,6 +166,7 @@ Document
 | `Block.TableBlock` | `table` | `table`（`Table`） |
 | `Block.BlockQuote` | `block_quote` | `blocks`（嵌套） |
 | `Block.CodeBlock` | `code_block` | `lang`、`text` |
+| `Block.Math` | `math` | `text` (TeX) |
 | `Block.Rule` | `rule` | （分隔线） |
 
 ### `Inline`
@@ -177,6 +178,8 @@ Document
 | `Inline.Image` | `image` | `alt`、`source`（`ImageSource`） |
 | `Inline.Anchor` | `anchor` | `id`（零宽内部锚点） |
 | `Inline.NoteRef` | `note_ref` | `noteId` → `Document.notes()` |
+| `Inline.Math` | `math` | `text` (TeX) |
+| `Inline.Checkbox` | `checkbox` | `checked` |
 | `Inline.LineBreak` | `line_break` | |
 
 `Style.PLAIN` 表示所有开关关闭。
@@ -192,7 +195,7 @@ Document
 - `marker()`：`MarkerKind` — `BULLET`、`DECIMAL`、`LOWER_ALPHA`、`UPPER_ALPHA`、`LOWER_ROMAN`、`UPPER_ROMAN`
 - `ordered()`：除 `BULLET` 外都为 true
 - `marker.label(n)` / `marker.ordinal(n)`：`3.`、`c.`、`iv.`（从 1 起）
-- `ListItem(blocks, checked, markerLabel)`：任务列表项的 `checked` 非 null；`blocks` 里可以再嵌套列表
+- `ListItem(blocks, checked, markerLabel)`：若首段以 `Inline.Checkbox` 开头，`checked()` 返回其勾选状态，否则返回 null；`blocks` 里可以再嵌套列表
 
 ### 表格
 
@@ -274,7 +277,7 @@ mvn -DskipNative -DskipTests package
 scripts/package-jars.sh
 ```
 
-会得到 `target/anydoc-0.1.10.jar`（fat）和 `target/anydoc-0.1.10-<classifier>.jar`。
+会得到 `target/anydoc-0.2.5.jar`（fat）和 `target/anydoc-0.2.5-<classifier>.jar`。
 
 推送 `v*` tag（或在 `main` 上 **Actions → CI → Run workflow**）会编全部平台，把 fat JAR 发到 [Maven Central](https://central.sonatype.com/artifact/io.github.lihongjie0209/anydoc)，同时把 fat JAR 和各 classifier 拷到 [GitHub Packages](https://github.com/lihongjie0209/anydoc-java/packages)，并挂到 GitHub Release。
 
@@ -297,7 +300,7 @@ JNI crate 在 `native/Cargo.toml` 里按 git tag 钉住 [firecrawl/anydoc](https
 ```bash
 scripts/bump-upstream.sh check          # 当前 vs 最新
 scripts/bump-upstream.sh apply          # 把 pin 改到最新
-scripts/bump-upstream.sh apply v0.1.9   # 钉到指定 tag
+scripts/bump-upstream.sh apply v0.2.5   # 钉到指定 tag
 ```
 
 ## 许可证

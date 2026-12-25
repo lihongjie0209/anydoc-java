@@ -8,7 +8,7 @@ public interface Block {
 
     /**
      * The kind name other language bindings publish: {@code heading}, {@code paragraph}, {@code
-     * list}, {@code table}, {@code block_quote}, {@code code_block}, or {@code rule}.
+     * list}, {@code table}, {@code block_quote}, {@code code_block}, {@code math}, or {@code rule}.
      */
     String kind();
 
@@ -283,6 +283,38 @@ public interface Block {
         @Override
         public String toString() {
             return "Rule[]";
+        }
+    }
+
+    final class Math implements Block {
+        private final String text;
+
+        public Math(String text) {
+            this.text = Objects.requireNonNull(text, "text");
+        }
+
+        public String text() {
+            return text;
+        }
+
+        @Override
+        public String kind() {
+            return "math";
+        }
+
+        @Override
+        public boolean equals(Object other) {
+            return other instanceof Math && text.equals(((Math) other).text);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hashCode(text);
+        }
+
+        @Override
+        public String toString() {
+            return "Math[text=" + text + "]";
         }
     }
 }

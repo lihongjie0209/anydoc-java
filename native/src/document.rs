@@ -92,6 +92,14 @@ fn block_to_java<'local>(
                 &[JValue::Object(&lang), JValue::Object(&text)],
             )?)
         }
+        model::Block::Math(text) => {
+            let text = java_string(env, &text)?;
+            Ok(env.new_object(
+                jni_str!("dev/firecrawl/anydoc/Block$Math"),
+                jni_sig!((java.lang.String) -> void),
+                &[JValue::Object(&text)],
+            )?)
+        }
         model::Block::Rule => Ok(env.new_object(
             jni_str!("dev/firecrawl/anydoc/Block$Rule"),
             jni_sig!(() -> void),
@@ -148,6 +156,19 @@ fn inline_to_java<'local>(
                 &[JValue::Object(&id)],
             )?)
         }
+        model::Inline::Math(text) => {
+            let text = java_string(env, &text)?;
+            Ok(env.new_object(
+                jni_str!("dev/firecrawl/anydoc/Inline$Math"),
+                jni_sig!((java.lang.String) -> void),
+                &[JValue::Object(&text)],
+            )?)
+        }
+        model::Inline::Checkbox(checked) => Ok(env.new_object(
+            jni_str!("dev/firecrawl/anydoc/Inline$Checkbox"),
+            jni_sig!((bool) -> void),
+            &[JValue::Bool(checked)],
+        )?),
         model::Inline::LineBreak => Ok(env.new_object(
             jni_str!("dev/firecrawl/anydoc/Inline$LineBreak"),
             jni_sig!(() -> void),
@@ -235,22 +256,11 @@ fn list_item_to_java<'local>(
     item: model::ListItem,
 ) -> Result<JObject<'local>, BindError> {
     let blocks = blocks(env, item.blocks)?;
-    let checked = match item.checked {
-        Some(value) => env
-            .call_static_method(
-                jni_str!("java/lang/Boolean"),
-                jni_str!("valueOf"),
-                jni_sig!((bool) -> java.lang.Boolean),
-                &[JValue::Bool(value)],
-            )?
-            .l()?,
-        None => JObject::null(),
-    };
     let marker_label = opt_string(env, item.marker_label)?;
     Ok(env.new_object(
         jni_str!("dev/firecrawl/anydoc/ListItem"),
-        jni_sig!((java.util.List, java.lang.Boolean, java.lang.String) -> void),
-        &[JValue::Object(&blocks), JValue::Object(&checked), JValue::Object(&marker_label)],
+        jni_sig!((java.util.List, java.lang.String) -> void),
+        &[JValue::Object(&blocks), JValue::Object(&marker_label)],
     )?)
 }
 

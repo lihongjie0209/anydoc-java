@@ -10,6 +10,20 @@ public final class ListItem {
     private final Boolean checked;
     private final String markerLabel;
 
+    public ListItem(List<Block> blocks, String markerLabel) {
+        this(blocks, leadingCheckbox(blocks), markerLabel);
+    }
+
+    private static Boolean leadingCheckbox(List<Block> blocks) {
+        if (!blocks.isEmpty() && blocks.get(0) instanceof Block.Paragraph) {
+            List<Inline> content = ((Block.Paragraph) blocks.get(0)).content();
+            if (!content.isEmpty() && content.get(0) instanceof Inline.Checkbox) {
+                return ((Inline.Checkbox) content.get(0)).checked();
+            }
+        }
+        return null;
+    }
+
     public ListItem(List<Block> blocks, Boolean checked, String markerLabel) {
         this.blocks = Lists.copyOf(Objects.requireNonNull(blocks, "blocks"));
         this.checked = checked;

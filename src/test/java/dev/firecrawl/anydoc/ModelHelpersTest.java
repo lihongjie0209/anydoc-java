@@ -13,6 +13,17 @@ import org.junit.jupiter.api.Test;
 class ModelHelpersTest {
 
     @Test
+    void mathAndCheckboxesKeepTheirTextAndTaskState() {
+        List<Inline> run = Arrays.asList(new Inline.Checkbox(false), new Inline.Math("x^2"));
+        assertEquals("[ ]x^2", Inlines.toPlainText(run));
+        assertEquals("[x]", Inlines.toPlainText(Collections.singletonList(new Inline.Checkbox(true))));
+        assertFalse(Inlines.areEmpty(Collections.singletonList(new Inline.Checkbox(false))));
+        assertTrue(Inlines.areEmpty(Collections.singletonList(new Inline.Math(" "))));
+        ListItem item = new ListItem(Collections.singletonList(new Block.Paragraph(run)), null);
+        assertEquals(Boolean.FALSE, item.checked());
+    }
+
+    @Test
     void toPlainTextKeepsLinkTextAndImageAltAndDropsMarkers() {
         assertEquals("hi", Inlines.toPlainText(Collections.singletonList(new Inline.Text("hi", Style.PLAIN))));
         assertEquals(

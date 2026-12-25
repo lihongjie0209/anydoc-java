@@ -44,7 +44,10 @@ public final class Inlines {
             Inline.Link link = (Inline.Link) inline;
             return link.target().isEmpty() && areEmpty(link.content());
         }
-        if (inline instanceof Inline.Image || inline instanceof Inline.NoteRef) {
+        if (inline instanceof Inline.Math) {
+            return ((Inline.Math) inline).text().trim().isEmpty();
+        }
+        if (inline instanceof Inline.Checkbox || inline instanceof Inline.Image || inline instanceof Inline.NoteRef) {
             return false;
         }
         if (inline instanceof Inline.Anchor || inline instanceof Inline.LineBreak) {
@@ -59,6 +62,10 @@ public final class Inlines {
                 out.append(((Inline.Text) inline).text());
             } else if (inline instanceof Inline.Link) {
                 collectPlainText(((Inline.Link) inline).content(), out);
+            } else if (inline instanceof Inline.Math) {
+                out.append(((Inline.Math) inline).text());
+            } else if (inline instanceof Inline.Checkbox) {
+                out.append(((Inline.Checkbox) inline).checked() ? "[x]" : "[ ]");
             } else if (inline instanceof Inline.Image) {
                 out.append(((Inline.Image) inline).alt());
             } else if (inline instanceof Inline.LineBreak) {

@@ -8,7 +8,7 @@ public interface Inline {
 
     /**
      * The kind name other language bindings publish: {@code text}, {@code link}, {@code image},
-     * {@code anchor}, {@code note_ref}, or {@code line_break}.
+     * {@code anchor}, {@code note_ref}, {@code math}, {@code checkbox}, or {@code line_break}.
      */
     String kind();
 
@@ -246,6 +246,70 @@ public interface Inline {
         @Override
         public String toString() {
             return "LineBreak[]";
+        }
+    }
+
+    final class Math implements Inline {
+        private final String text;
+
+        public Math(String text) {
+            this.text = Objects.requireNonNull(text, "text");
+        }
+
+        public String text() {
+            return text;
+        }
+
+        @Override
+        public String kind() {
+            return "math";
+        }
+
+        @Override
+        public boolean equals(Object other) {
+            return other instanceof Math && text.equals(((Math) other).text);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hashCode(text);
+        }
+
+        @Override
+        public String toString() {
+            return "Math[text=" + text + "]";
+        }
+    }
+
+    final class Checkbox implements Inline {
+        private final boolean checked;
+
+        public Checkbox(boolean checked) {
+            this.checked = checked;
+        }
+
+        public boolean checked() {
+            return checked;
+        }
+
+        @Override
+        public String kind() {
+            return "checkbox";
+        }
+
+        @Override
+        public boolean equals(Object other) {
+            return other instanceof Checkbox && checked == ((Checkbox) other).checked;
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hashCode(checked);
+        }
+
+        @Override
+        public String toString() {
+            return "Checkbox[checked=" + checked + "]";
         }
     }
 }

@@ -14,6 +14,7 @@ set -eu
 
 ROOT=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
 NATIVE="$ROOT/native"
+export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$NATIVE/target}"
 DIST="$NATIVE/dist"
 GLIBC=2.17
 LIB=anydoc_java
@@ -179,7 +180,7 @@ build_one() {
     esac
     if [ "$use_zig" -eq 1 ]; then
       cargo zigbuild --release --manifest-path "$NATIVE/Cargo.toml" --target "$zig_triple"
-      out="$NATIVE/target/${triple}/release/${name}"
+      out="$CARGO_TARGET_DIR/${triple}/release/${name}"
     fi
   fi
 
@@ -195,7 +196,7 @@ build_one() {
         echo "warning: Zig not available; host cargo build may require GLIBC newer than $GLIBC" >&2
       fi
       cargo build --release --manifest-path "$NATIVE/Cargo.toml" --target "$triple"
-      out="$NATIVE/target/${triple}/release/${name}"
+      out="$CARGO_TARGET_DIR/${triple}/release/${name}"
     else
       echo "error: cannot build $classifier on $(host_classifier) without Zig (install zig and cargo-zigbuild)" >&2
       return 1
