@@ -12,17 +12,18 @@ Linux GNU 构建用 [Zig](https://ziglang.org) 链接，最低 **glibc 2.17**（
 
 ## 运行要求
 
-支持 **Java 8 及以上**（含 11、17、21）。发布的 JAR 以 `-source 1.8` / `-target 1.8` 编译。
+支持 **Java 8 及以上**（含 11、17、21）。发布的 JAR 以 `--release 8` 编译。
+Java 绑定 0.2.6 使用 anydoc v0.2.5，修复了 Linux 上的 Java 8 兼容性问题。
 
 公开模型按 Java 8 设计：`Block`、`Inline`、`CellSlot`、`LinkTarget`、`ImageSource` 是带嵌套实现类的接口，用 `instanceof` 加强制转换判断类型，API 里没有 record、sealed、模式匹配 `switch`。
 
 ## 安装
 
-已发布到 [Maven Central](https://central.sonatype.com/artifact/io.github.lihongjie0209/anydoc/0.2.5)，**不必**再加 `<repository>`。
+已发布到 [Maven Central](https://central.sonatype.com/artifact/io.github.lihongjie0209/anydoc/0.2.6)，**不必**再加 `<repository>`。
 
-坐标：`io.github.lihongjie0209:anydoc:0.2.5`
+坐标：`io.github.lihongjie0209:anydoc:0.2.6`
 
-默认产物是 **fat JAR**（包含全部平台 native）。分平台 classifier JAR 在 [GitHub Release](https://github.com/lihongjie0209/anydoc-java/releases/tag/v0.2.5)。
+默认产物是 **fat JAR**（包含全部平台 native）。分平台 classifier JAR 在 [GitHub Release](https://github.com/lihongjie0209/anydoc-java/releases/tag/v0.2.6)。
 
 Maven：
 
@@ -30,7 +31,7 @@ Maven：
 <dependency>
   <groupId>io.github.lihongjie0209</groupId>
   <artifactId>anydoc</artifactId>
-  <version>0.2.5</version>
+  <version>0.2.6</version>
   <!-- 可选：linux-x86_64、linux-aarch64、linux-x86_64-musl、
        linux-aarch64-musl、macos-x86_64、macos-aarch64、windows-x86_64 -->
   <!-- <classifier>linux-x86_64</classifier> -->
@@ -41,7 +42,7 @@ Gradle：
 
 ```kotlin
 dependencies {
-    implementation("io.github.lihongjie0209:anydoc:0.2.5")
+    implementation("io.github.lihongjie0209:anydoc:0.2.6")
 }
 ```
 
@@ -277,7 +278,7 @@ mvn -DskipNative -DskipTests package
 scripts/package-jars.sh
 ```
 
-会得到 `target/anydoc-0.2.5.jar`（fat）和 `target/anydoc-0.2.5-<classifier>.jar`。
+会得到 `target/anydoc-0.2.6.jar`（fat）和 `target/anydoc-0.2.6-<classifier>.jar`。
 
 推送 `v*` tag（或在 `main` 上 **Actions → CI → Run workflow**）会编全部平台，把 fat JAR 发到 [Maven Central](https://central.sonatype.com/artifact/io.github.lihongjie0209/anydoc)，同时把 fat JAR 和各 classifier 拷到 [GitHub Packages](https://github.com/lihongjie0209/anydoc-java/packages)，并挂到 GitHub Release。
 

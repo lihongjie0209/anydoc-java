@@ -12,17 +12,18 @@ Linux GNU builds are linked with [Zig](https://ziglang.org) against **glibc 2.17
 
 ## Requirements
 
-Runs on **Java 8 and newer** (11, 17, 21 included). The published JAR is compiled with `-source 1.8` / `-target 1.8`.
+Runs on **Java 8 and newer** (11, 17, 21 included). The published JAR is compiled with `--release 8`.
+Java binding 0.2.6 uses anydoc v0.2.5 and fixes Java 8 compatibility on Linux.
 
 The public model is Java 8-shaped: `Block`, `Inline`, `CellSlot`, `LinkTarget`, and `ImageSource` are interfaces with nested implementation classes. Inspect them with `instanceof` and a cast — there are no records, sealed types, or pattern-matching `switch` in the API.
 
 ## Install
 
-Published on [Maven Central](https://central.sonatype.com/artifact/io.github.lihongjie0209/anydoc/0.2.5). No extra `<repository>` is required.
+Published on [Maven Central](https://central.sonatype.com/artifact/io.github.lihongjie0209/anydoc/0.2.6). No extra `<repository>` is required.
 
-Coordinates: `io.github.lihongjie0209:anydoc:0.2.5`
+Coordinates: `io.github.lihongjie0209:anydoc:0.2.6`
 
-The default artifact is the **fat JAR** (every native library). Classifier JARs ship one platform each and are on the [GitHub Release](https://github.com/lihongjie0209/anydoc-java/releases/tag/v0.2.5).
+The default artifact is the **fat JAR** (every native library). Classifier JARs ship one platform each and are on the [GitHub Release](https://github.com/lihongjie0209/anydoc-java/releases/tag/v0.2.6).
 
 Maven:
 
@@ -30,7 +31,7 @@ Maven:
 <dependency>
   <groupId>io.github.lihongjie0209</groupId>
   <artifactId>anydoc</artifactId>
-  <version>0.2.5</version>
+  <version>0.2.6</version>
   <!-- optional: linux-x86_64, linux-aarch64, linux-x86_64-musl,
        linux-aarch64-musl, macos-x86_64, macos-aarch64, windows-x86_64 -->
   <!-- <classifier>linux-x86_64</classifier> -->
@@ -41,7 +42,7 @@ Gradle:
 
 ```kotlin
 dependencies {
-    implementation("io.github.lihongjie0209:anydoc:0.2.5")
+    implementation("io.github.lihongjie0209:anydoc:0.2.6")
 }
 ```
 
@@ -277,7 +278,7 @@ mvn -DskipNative -DskipTests package
 scripts/package-jars.sh
 ```
 
-That produces `target/anydoc-0.2.5.jar` (fat) and `target/anydoc-0.2.5-<classifier>.jar`.
+That produces `target/anydoc-0.2.6.jar` (fat) and `target/anydoc-0.2.6-<classifier>.jar`.
 
 A tagged `v*` push (or **Actions → CI → Run workflow** on `main`) builds every platform, publishes the fat JAR to [Maven Central](https://central.sonatype.com/artifact/io.github.lihongjie0209/anydoc), copies the fat JAR and each classifier to [GitHub Packages](https://github.com/lihongjie0209/anydoc-java/packages), and attaches the JARs to the GitHub Release.
 
